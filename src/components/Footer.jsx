@@ -1,11 +1,9 @@
 function Footer() {
     return (
-        <footer className="border-top py-3 mt-auto">
-            <div className="container text-center text-secondary small">
-                &copy; {new Date().getFullYear()} All rights reserved.
-            </div>
-            <div className="container text-center text-secondary small pt-2">
-                Thanks for Visiting my Portfolio!
+        <footer className="site-footer py-4 mt-auto">
+            <div className="container d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2 text-center text-sm-start text-secondary small">
+                <span>&copy; {new Date().getFullYear()} All rights reserved.</span>
+                <span>Thanks for visiting my portfolio.</span>
             </div>
         </footer>
     );

@@ -1,7 +1,7 @@
 import { useState, useEffect, useContext } from "react";
 import { useParams, Link } from "react-router";
 import styles from "./ProjectDetailPage.module.css";
-import { ThemeContext } from "../contexts/ThemeContext.jsx";
+import { ThemeContext } from "../contexts/themeContext.js";
 import MediaCarousel from "../components/MediaCarousel.jsx";
 import { stackTypeRange } from "../utils/utilities.js";
 import { FaGithub } from "react-icons/fa6";
@@ -110,7 +110,7 @@ function ProjectDetailPage() {
                     <a href={project.live_link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-secondary text-underlined"><FaExternalLinkAlt className="" /> Visit Live Website</a>
+                        className="text-secondary text-decoration-underline d-inline-flex align-items-center gap-1"><FaExternalLinkAlt aria-hidden="true" /> Visit Live Website</a>
                 </div>}
 
                 {project.type?.name && (
@@ -157,7 +157,7 @@ function ProjectDetailPage() {
             </div>
 
             {/* GitHub Repository Box */}
-                <div className={`${ theme === 'dark' ? 'bg-light' : 'bg-dark'} px-4 py-3 rounded-3 border mb-4 text-center text-md-start d-flex flex-column flex-md-row align-items-center justify-content-between gap-3`}>
+                <div className={`repo-panel ${ theme === 'dark' ? 'bg-light' : 'bg-dark'} px-4 py-3 rounded-3 border mb-4 text-center text-md-start d-flex flex-column flex-md-row align-items-center justify-content-between gap-3`}>
                     <div>
                         <h5 className={`mb-1 fw-bold ${ theme === 'dark' ? 'text-dark' : 'text-light' }`}>{ project.stack_type === 'full_stack' ? 'Project Repositories' : 'Project Repository' }</h5>
                         <p className={`text-opacity-50 small mb-0 ${ theme === 'dark' ? 'text-dark' : 'text-light' }`}>
@@ -171,7 +171,7 @@ function ProjectDetailPage() {
                         rel="noopener noreferrer"
                         className="btn btn-metal-dark btn-lg px-4 shadow-sm flex-shrink-0"
                     >
-                        <FaGithub className="text-xl me-2"/> View on GitHub
+                        <FaGithub className="fs-5 me-2"/> View on GitHub
                     </a>
                     )}
 
@@ -185,7 +185,7 @@ function ProjectDetailPage() {
                             rel="noopener noreferrer"
                             className="btn btn-metal-dark btn-lg px-4 shadow-sm flex-shrink-0"
                         >
-                            <FaGithub className="text-xl me-2"/> View on GitHub
+                            <FaGithub className="fs-5 me-2"/> View on GitHub
                         </a>
                     </div>
                     </>)}
@@ -199,7 +199,7 @@ function ProjectDetailPage() {
                             rel="noopener noreferrer"
                             className="btn btn-metal-dark btn-lg px-4 shadow-sm flex-shrink-0"
                         >
-                            <FaGithub className="text-xl me-2"/> View on GitHub
+                            <FaGithub className="fs-5 me-2"/> View on GitHub
                         </a>
                     </div>
                     </>)}
@@ -220,8 +220,8 @@ function ProjectDetailPage() {
 
         {/* Sidebar: Quick Info and Details */}
         <div className="col-lg-3">
-            <div className="card border-0 p-4 mb-4">
-            <h5 className="fw-bold mb-3 text-dark">Quick Details</h5>
+            <div className="card p-4 mb-4">
+            <h5 className="fw-bold mb-3">Quick Details</h5>
 
             <ul className="list-group list-group-flush">
                 <li className="list-group-item bg-transparent px-0 py-3">
@@ -236,7 +236,7 @@ function ProjectDetailPage() {
 
                 <li className="list-group-item bg-transparent px-0 py-3">
                 <small className="text-muted d-block">Tech Stack</small>
-                <span className={`${ theme === 'dark' ? 'text-light' : 'text-dark' }fw-semibold `}>
+                <span className={`${ theme === 'dark' ? 'text-light' : 'text-dark' } fw-semibold`}>
                     {project.technologies && project.technologies.length > 0
                     ? project.technologies.map((tech) => tech.name).join(", ")
                     : "N/A"}
@@ -247,7 +247,7 @@ function ProjectDetailPage() {
                     <small className="text-muted d-block mb-1">Github</small>
 
                 {project.github_link && <div className="mb-3">
-                    <span className={`${ theme === 'dark' ? 'text-light' : 'text-dark' }fw-semibold `}><FaGithub className="text-xl me-1"/> Github Repo:</span><br />
+                    <span className={`${ theme === 'dark' ? 'text-light' : 'text-dark' } fw-semibold`}><FaGithub className="fs-5 me-1"/> Github Repo:</span><br />
                     <a
                     href={project.github_link}
                     target="_blank"
@@ -260,7 +260,7 @@ function ProjectDetailPage() {
                 }
 
                 {project.frontend_github_link && <div className="mb-3">
-                    <span className={`${ theme === 'dark' ? 'text-light' : 'text-dark' }fw-semibold `}><FaGithub className="text-xl me-1"/> Frontend Repo:</span><br />
+                    <span className={`${ theme === 'dark' ? 'text-light' : 'text-dark' } fw-semibold`}><FaGithub className="fs-5 me-1"/> Frontend Repo:</span><br />
                     <a
                     href={project.frontend_github_link}
                     target="_blank"
@@ -273,7 +273,7 @@ function ProjectDetailPage() {
                 }
 
                 {project.backend_github_link && <div className="mb-3">
-                    <span className={`${ theme === 'dark' ? 'text-light' : 'text-dark' }fw-semibold `}><FaGithub className="text-xl me-1"/> Backend Repo:</span><br />
+                    <span className={`${ theme === 'dark' ? 'text-light' : 'text-dark' } fw-semibold`}><FaGithub className="fs-5 me-1"/> Backend Repo:</span><br />
                     <a
                     href={project.backend_github_link}
                     target="_blank"

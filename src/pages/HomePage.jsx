@@ -173,17 +173,33 @@ function HomePage() {
   }, [projects, activeTypeIds, activeStackTypes, activeTechIds]);
   
 
-  if (isLoading) return <p>Data is loading...</p>;
-  if (isError) return <p>Error while fetching data.{errorMsg && ` (${errorMsg})`}</p>;
+  if (isLoading) return (
+    <div className="container py-5 text-center">
+      <div className="spinner-border text-secondary" role="status">
+        <span className="visually-hidden">Loading projects...</span>
+      </div>
+    </div>
+  );
+
+  if (isError) return (
+    <div className="container py-5">
+      <div className="alert alert-danger" role="alert">
+        Error while fetching data.{errorMsg && ` (${errorMsg})`}
+      </div>
+    </div>
+  );
 
   return <>
       <div className="container mx-auto py-4">
-      <div className="welcome py-3">
+      <div className="welcome page-intro">
         <h1>Welcome to my Portfolio</h1>
-        <p className="py-3 text-description">Feel free to wander through my projects however you like: dive straight into the code on GitHub, watch the demos, or read through the descriptions.</p>
+        <p className="text-description">Feel free to wander through my projects however you like: dive straight into the code on GitHub, watch the demos, or read through the descriptions.</p>
       </div>
-      <h2 className="pb-4">All Projects</h2>
-      <div className="filterChips">
+      <div className="section-title">
+        <h2 className="h3 fw-bold">All Projects</h2>
+        <span>{visibleProjects.length} of {projects.length} project{projects.length === 1 ? '' : 's'}</span>
+      </div>
+      <div className="filterChips filter-panel">
         <div className="typeFilterChips mb-3">
           <h6>Select Type:</h6>
           { types.map( ( type ) => {
@@ -192,7 +208,7 @@ function HomePage() {
 
             return <button key={type.id} 
                           onClick={() => handleFilterChange('type',type.id) }
-                          className={`btn-metal-dark mx-1 my-2 ${ isActive ? 'active border-light bg-secondary' : ''}`}>{type.name}{isActive && "  ✓"}</button>
+                          className={`btn-metal-dark mx-1 my-2 ${ isActive ? 'active' : ''}`}>{type.name}{isActive && "  ✓"}</button>
           } )}
           { clearButton('type', activeTypeIds.length > 0, 'type') }
         </div>
@@ -203,7 +219,7 @@ function HomePage() {
               const isActive = activeStackTypes.includes(stackType.value);
               return <button key={stackType.value}
                             onClick={ () => ( handleFilterChange('stack_type', stackType.value)) }
-                            className={`btn-metal-dark mx-1 my-2 ${ isActive ? 'active border-light bg-secondary' : ''}`}>{stackType.label}{isActive && "  ✓"}
+                            className={`btn-metal-dark mx-1 my-2 ${ isActive ? 'active' : ''}`}>{stackType.label}{isActive && "  ✓"}
               </button>
             })
           }
@@ -216,21 +232,35 @@ function HomePage() {
               const isActive = activeTechIds.includes(tech.id.toString());
               return <button key={tech.id}
                             onClick={ () => handleFilterChange('technologies', tech.id) }  
-                            className={`btn-metal-dark mx-1 my-2 ${isActive ? 'active border-light bg-secondary' : ''}`}>{tech.name}{isActive && "  ✓"}</button>
+                            className={`btn-metal-dark mx-1 my-2 ${isActive ? 'active' : ''}`}>{tech.name}{isActive && "  ✓"}</button>
             })
           }
           { clearButton('technologies', activeTechIds.length > 0, 'technology') }
         </div>
       </div>
-      <div className="row row-cols-1 row-cols-md-2 g-4 justify-content-center">
-        {visibleProjects.map((project) => (
-          <div className="col d-flex" key={project.id}>
-            <ProjectCard project={project} />
-          </div>
-        ))}
-      </div>
-    <div className="d-flex flex-column align-items-center justify-content-center gap-3 my-3 pt-3">
-          <h5 className="mb-3 mt-3">Want to know more about me?</h5>
+      {visibleProjects.length > 0 ? (
+        <div className="row row-cols-1 row-cols-md-2 g-4 justify-content-center">
+          {visibleProjects.map((project) => (
+            <div className="col d-flex" key={project.id}>
+              <ProjectCard project={project} />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="empty-state">
+          <p className="fw-semibold mb-1">No projects match those filters.</p>
+          <p className="text-secondary small mb-3">Try removing a filter to see more work.</p>
+          <button
+            type="button"
+            className="btn-metal-dark"
+            onClick={() => setSearchParams(new URLSearchParams())}
+          >
+            Clear all filters
+          </button>
+        </div>
+      )}
+    <div className="home-cta d-flex flex-column align-items-center justify-content-center gap-3">
+          <h5 className="mb-0">Want to know more about me?</h5>
           <Link to="/contacts" className="btn-metal-dark mb-0">
             Go to Contacts
           </Link>

@@ -1,3 +1,18 @@
+.header {
+    flex-wrap: wrap;
+}
+
+.prose {
+    max-width: 68ch;
+}
+
+.contactLink {
+    width: 100%;
+    max-width: 30rem;
+    justify-content: flex-start;
+    text-align: left;
+}
+
 .photoSlot {
     width: 170px;
     height: 170px;
@@ -34,4 +49,19 @@
     overflow-wrap: anywhere;
     word-break: break-word;
     white-space: normal;
+}
+
+@media (max-width: 575.98px) {
+    .photoSlot {
+        width: 120px;
+        height: 120px;
+    }
+
+    .initials {
+        font-size: 2rem;
+    }
+
+    .contactLink {
+        max-width: 100%;
+    }
 }

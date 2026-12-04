@@ -1,7 +1,7 @@
 import { useContext, useRef, useState } from "react";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa6";
 import YoutubePlayerComponent from "./YoutubePlayerComponent.jsx";
-import { ThemeContext } from "../contexts/ThemeContext.jsx";
+import { ThemeContext } from "../contexts/themeContext.js";
 import styles from "./MediaCarousel.module.css";
 
 // Minimum horizontal travel (px) before a touch gesture counts as a swipe.

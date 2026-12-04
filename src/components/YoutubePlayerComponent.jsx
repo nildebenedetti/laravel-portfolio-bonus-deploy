@@ -39,7 +39,6 @@ function YoutubePlayerComponent({ videoID, title = "YouTube video player", isAct
     // iframe is what lets the browser honour it (Safari in particular).
     // enablejsapi=1 is required for the postMessage pause command above.
     const embedUrl = `https://www.youtube.com/embed/${videoId}?rel=0&playsinline=1&fs=1&enablejsapi=1`;
-    const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
 
     return (
         <figure className={styles.player}>
@@ -65,17 +64,6 @@ function YoutubePlayerComponent({ videoID, title = "YouTube video player", isAct
                     onLoad={() => setIsLoaded(true)}
                 />
             </div>
-
-            {/* <figcaption className={styles.caption}>
-                <a
-                    className={styles.externalLink}
-                    href={watchUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Project Demo Video
-                </a>
-            </figcaption> */}
         </figure>
     );
 }
