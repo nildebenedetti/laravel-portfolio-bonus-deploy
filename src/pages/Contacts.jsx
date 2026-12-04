@@ -12,12 +12,11 @@ function Contacts() {
     
 
     const myName = fullName.split(" ")[0];
-    const githubLink = `https://github.com/${github}`;
 
     return <>
 
     <div className="container mx-auto py-4">
-        <div className="d-flex align-items-center gap-3 mb-3 mt-3">
+        <div className={`d-flex align-items-center gap-3 mb-3 mt-3 ${styles.header}`}>
             <div className={styles.photoSlot}>
                 {photo ? (
                     <img src={photo} alt={fullName} className={styles.photo} />
@@ -30,7 +29,7 @@ function Contacts() {
         <br />
 
         <h3 className="my-3">About me</h3>
-        <div className="text-description">
+        <div className={`text-description ${styles.prose}`}>
             <p>A Full-stack Developer with an agency background and a degree in linguistic and cultural mediation.
             <br /><br />
             Working 5 years in a digital marketing agency gave me a keen eye for business logics, and the intuition needed for balancing business goals with a smooth UX.
@@ -52,21 +51,21 @@ function Contacts() {
 
         <h3 className="my-3">Let's Chat!</h3>
 
-        <div className="text-description">
+        <div className={`text-description ${styles.prose}`}>
             <p>Would enjoy a nice chat about coding or feel like sharing (constructive) opinions? <br/>
             Feel free to ping me via one of the following channels!
             </p>
         </div>
 
-        <ul className="list-unstyled py-5 d-flex flex-column align-items-center justify-content-center">
+        <ul className="list-unstyled py-4 d-flex flex-column align-items-center justify-content-center">
             <li className="w-100 d-flex justify-content-center mb-3">
                 <a 
                     href={`mailto:${mail}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`w-50 btn-metal-dark fst-underlined inline-block text-center mb-3 ${styles.mailBtn}`}
+                    className={`btn-metal-dark ${styles.contactLink} ${styles.mailBtn}`}
                 >
-                <IoMail className="text-xl me-2" />{mail}
+                <IoMail className="fs-5 me-2" />{mail}
                 </a>
             </li>
             <li className="w-100 d-flex justify-content-center mb-3">
@@ -74,22 +73,22 @@ function Contacts() {
                 href={linkedInURL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-50 btn-metal-dark mb-3"
-                ><IoLogoLinkedin className="text-xl me-2" />{fullName} </a>
+                className={`btn-metal-dark ${styles.contactLink}`}
+                ><IoLogoLinkedin className="fs-5 me-2" />{fullName} </a>
             </li>
             <li className="w-100 d-flex justify-content-center mb-3">
                 <a href="https://github.com/nildebenedetti/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-50 btn-metal-dark fst-underlined inline-block text-center mb-3"
-                > <FaGithub className="text-xl me-2"/> @{github}</a>
+                    className={`btn-metal-dark ${styles.contactLink}`}
+                > <FaGithub className="fs-5 me-2"/> @{github}</a>
             </li>
             <li className="w-100 d-flex justify-content-center mb-3">
                 <a href={`https://t.me/${telegram}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-50 btn-metal-dark"    
-                ><FaTelegram className="text-xl me-2"/>@{telegram}</a>
+                    className={`btn-metal-dark ${styles.contactLink}`}
+                ><FaTelegram className="fs-5 me-2"/>@{telegram}</a>
             </li>
 
         </ul>

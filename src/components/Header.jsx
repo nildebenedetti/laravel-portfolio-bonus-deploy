@@ -7,8 +7,8 @@ function Header() {
 
     return (
         <header>
-            <nav className="jet-font navbar navbar-expand-lg bg-body-tertiary border-bottom">
-                <div className="container-fluid">
+            <nav className="jet-font navbar navbar-expand-lg bg-body-tertiary">
+                <div className="container">
                     <NavLink className="navbar-brand" to="/">
                     И
                     </NavLink>
@@ -23,7 +23,7 @@ function Header() {
                     <div className="collapse navbar-collapse" id="mainNav">
                         <ul className="navbar-nav ms-auto align-items-baseline">
                             <li className="nav-item pt-2">
-                                <NavLink className="nav-link" to="/">Home</NavLink>
+                                <NavLink className="nav-link" to="/" end>Home</NavLink>
                             </li>
                             <li className="nav-item">
                                 <NavLink className="nav-link" to="/contacts">Contacts</NavLink>
